@@ -1,0 +1,54 @@
+version: 2
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw layer containing ingested stock market data from Finnhub API streamlined using minio."
+    database: STOCKS_MDS
+    schema: COMMON
+    tables:
+      - name: bronze_stock_quotes_raw
+        description: "Bronze table storing raw stock quotes fetched from Finnhub Stock API."
+        columns:
+          - name: current_price
+            description: "Latest trading price of the stock."
+            tests:
+              - not_null
+          - name: change_amount
+            description: "Absolute change in price compared to previous close."
+            tests:
+              - not_null
+          - name: change_percent
+            description: "Percentage change in price compared to previous close."
+            tests:
+              - not_null
+          - name: day_high
+            description: "Highest price of the stock during the trading day."
+            tests:
+              - not_null
+          - name: day_low
+            description: "Lowest price of the stock during the trading day."
+            tests:
+              - not_null
+          - name: day_open
+            description: "Opening price of the stock for the trading day."
+            tests:
+              - not_null
+          - name: prev_close
+            description: "Closing price of the stock from the previous trading day."
+            tests:
+              - not_null
+          - name: market_timestamp
+            description: "Timestamp when the market data was recorded."
+            tests:
+              - not_null
+          - name: symbol
+            description: "Ticker symbol identifying the stock."
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ['AAPL', 'AMZN', 'GOOGL', 'MSFT', 'TSLA']
+          - name: fetched_at
+            description: "Timestamp when the data was fetched from Finnhub API."
+            tests:
+              - not_null
