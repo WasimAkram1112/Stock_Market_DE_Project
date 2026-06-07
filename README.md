@@ -39,7 +39,7 @@ Extract Files from Finnhub stocks api using Kafka Producer → Push data to Mini
 ## 📁 Project Structure
 
 ```
-AWS_DBT_Snowflake/
+Stock_Market_DE_Project/
 ├── README.md                           # This file
 ├── pyproject.toml                      # Python dependencies
 ├── main.py                             # Main execution script
@@ -133,7 +133,7 @@ AWS_DBT_Snowflake/
    
    Create `~/.dbt/profiles.yml`:
    ```yaml
-   aws_dbt_snowflake_project:
+   Stock_Market_DE_project:
      outputs:
        dev:
          account: <your-snowflake-account-identifier>
@@ -193,7 +193,7 @@ This project is part of a data engineering portfolio demonstration.
 
 ## 👤 Author
 
-**Project**: Airbnb Data Engineering Pipeline  
+**Project**: Stock Market Data Engineering Pipeline  
 **Technologies**: Snowflake, dbt, Airflow, Python, SQL, Jinja, Minio S3  
 **Architecture**: Medallion (Bronze → Silver → Gold)
 
