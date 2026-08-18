@@ -11,12 +11,12 @@ MINIO_SECRET_KEY = "password123"
 BUCKET = "bronze-transactions"
 LOCAL_DIR = "/tmp/minio_downloads"  # use absolute path for Airflow
 
-SNOWFLAKE_USER = "NABI6467"
-SNOWFLAKE_PASSWORD = "Bavigadda#6467"
-SNOWFLAKE_ACCOUNT = "xn03707.eu-west-2.aws"
+SNOWFLAKE_USER = "wasim398"
+SNOWFLAKE_PASSWORD = "8179615605Bwasim"
+SNOWFLAKE_ACCOUNT = "il94894.ap-southeast-7.aws" # Snowflake Context on Session Details of SnowFlake
 SNOWFLAKE_WAREHOUSE = "COMPUTE_WH"
 SNOWFLAKE_DB = "STOCKS_MDS"
-SNOWFLAKE_SCHEMA = "COMMON"
+SNOWFLAKE_SCHEMA = "COMMONS"
 
 def download_from_minio():
     os.makedirs(LOCAL_DIR, exist_ok=True)
@@ -36,8 +36,8 @@ def download_from_minio():
         local_files.append(local_file)
     return local_files
 
-def load_to_snowflake(**kwargs):
-    local_files = kwargs['ti'].xcom_pull(task_ids='download_minio')
+def load_to_snowflake(ti, **kwargs):
+    local_files = ti.xcom_pull(task_ids='download_minio')
     if not local_files:
         print("No files to load.")
         return
@@ -61,6 +61,7 @@ def load_to_snowflake(**kwargs):
         FROM @%bronze_stock_quotes_raw
         FILE_FORMAT = (TYPE=JSON)
     """)
+
     print("COPY INTO executed")
 
     cur.close()
@@ -70,7 +71,7 @@ def load_to_snowflake(**kwargs):
 default_args = {
     "owner": "airflow",
     "depends_on_past": False,
-    "start_date": datetime(2026, 4, 9),
+    "start_date": datetime(2026, 8, 18),
     "retries": 1,
     "retry_delay": timedelta(minutes=5),
 }

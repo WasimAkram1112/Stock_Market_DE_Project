@@ -4,7 +4,7 @@ import requests
 from kafka import KafkaProducer
 
 #Define variables for API
-API_KEY="d7cgimpr01qv03es9j60d7cgimpr01qv03es9j6g"
+API_KEY="da23769r01qp0a26hru0da23769r01qp0a26hrug"
 BASE_URL = "https://finnhub.io/api/v1/quote"
 SYMBOLS = ["AAPL", "MSFT", "TSLA", "GOOGL", "AMZN"] # stock prices of 5 companies
 

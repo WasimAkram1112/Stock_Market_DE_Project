@@ -1,11 +1,10 @@
 version: 2
-version: 2
 
 sources:
   - name: raw
     description: "Raw layer containing ingested stock market data from Finnhub API streamlined using minio."
     database: STOCKS_MDS
-    schema: COMMON
+    schema: COMMONS
     tables:
       - name: bronze_stock_quotes_raw
         description: "Bronze table storing raw stock quotes fetched from Finnhub Stock API."
