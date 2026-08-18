@@ -1,12 +1,20 @@
 # 🏠 Stock_Market_DE_Project
 
+![Snowflake](https://img.shields.io/badge/Snowflake-29B5E8?logo=snowflake&logoColor=white)
+![DBT](https://img.shields.io/badge/dbt-FF694B?logo=dbt&logoColor=white)
+![Apache Airflow](https://img.shields.io/badge/Apache%20Airflow-017CEE?logo=apacheairflow&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Kafka](https://img.shields.io/badge/Apache%20Kafka-231F20?logo=apachekafka&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?logo=powerbi&logoColor=black)
+
 ## 📌 Overview
 This project implements a **end‑to‑end data engineering pipeline** for Stock market data using **airflow**, **kafka**, **dbt** and **Snowflake**.  
 The pipeline ingests raw stock quotes from the **Finnhub Stock API**, cleans using the **Medallion Architecture** (Bronze → Silver → Gold) to transform and validates them, and produces enriched analytical models such as candlesticks, kpi's and treechart for downstream consumption.
 
 ## 🏗️ Architecture
 
-<img width="1285" height="670" alt="image" src="https://github.com/user-attachments/assets/1da007be-a473-48bd-b177-9f7495370ce2" />
+<img width="1285" height="670" alt="image" src="Architecture/architecture.png" />
 
 ### Data Flow
 
@@ -86,11 +94,9 @@ Stock_Market_DE_Project/
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Snowflake account
-- Docker Desktop
-- Kafka account
-- Airflow account
-- Minio S3 account for S3 storage  
+- Docker Desktop (runs Kafka, Airflow, and Minio via docker-compose)
+- Snowflake account (cloud data warehouse)
+- Finnhub API key (free tier available at finnhub.io)
 - Python 3.12+ with `pip` or `uv` 
 
 ### Installation
@@ -115,8 +121,9 @@ Stock_Market_DE_Project/
    pip install uv
    uv init
    uv sync
-   uv add airflow.operators
-   uv add airflow.providers 
+   pip install apache-airflow
+   pip install apache-airflow-providers-snowflake
+   pip install apache-airflow-providers-amazon   # for S3/Minio hooks
    ```
 
 4. **configure docker desktop**
@@ -186,10 +193,6 @@ Stock_Market_DE_Project/
 - **dbt Documentation**: https://docs.getdbt.com/
 - **Snowflake Documentation**: https://docs.snowflake.com/
 - **dbt Best Practices**: https://docs.getdbt.com/guides/best-practices
-
-## 📝 License
-
-This project is part of a data engineering portfolio demonstration.
 
 ## 👤 Author
 
